@@ -8,10 +8,7 @@ import time
 
 
 PI = 3.1416
-
-
-
-
+TESTS = [1000, 10000, 100000, 1000000]
 
 
 
@@ -105,7 +102,7 @@ def _exemple_punt_dins_cercle():
   plt.show()
 
 
-def main():
+def main(graficas_puntos=True, graficas_analisis=True):
   """
   Programa principal
   """
@@ -114,21 +111,76 @@ def main():
 
   area_real = PI*radi**2
 
-  for tests in [1000, 10000, 100000, 1000000]:
+  error_abs = [[],[]]
+  error_rel = [[],[]]
+  arees = [[],[]]
+  PIs = [[],[]]
+  temps = [[],[]]
+
+  for test in TESTS:
     inici = time.time()
-    area, punts_dins, punts_fora = area_cercle_monte_carlo(radi, tests)
-    print("--- Per a", tests, "punts:")
+    area, punts_dins, punts_fora = area_cercle_monte_carlo(radi, test)
+    e_abs = abs(area_real - area)
+    e_rel = e_abs / area
+    aprox_PI = area/(radi**2) # Aproximem PI aillant-lo de la fòrmula de l'area d'un cercle
+    final = time.time() - inici
+
+    print("--- Per a", test, "punts:")
     print("Area real:", area_real)
     print("Aproximació de l'àrea:", area)
-    print("Aproximació de PI:", area/(radi**2)) # Aproximem PI aillant-lo de la fòrmula de l'area d'un cercle
-    print("Temps d'execució:", time.time() - inici, "s")
+    print("Aproximació de PI:", aprox_PI)
+    print("Error absolut:", e_abs)
+    print("Error relatiu:", e_rel*100,"%")
+    print("Temps d'execució:", final, "s")
     print()
 
-    plt.plot([-radi, -radi, radi, radi, -radi], [-radi, radi, radi, -radi, -radi], "-", color="#333333")
-    plt.gca().add_artist(plt.Circle((0,0), radi, color="#FFFF99"))
-    plt.plot(punts_dins[0], punts_dins[1], ".", color="#DD3333")
-    plt.plot(punts_fora[0], punts_fora[1], ".", color="#33DDDD")
-    plt.axis('scaled')
+    error_abs[0].append(test)
+    error_rel[0].append(test)
+    arees[0].append(test)
+    PIs[0].append(test)
+    temps[0].append(test)
+
+    error_abs[1].append(e_abs)
+    error_rel[1].append(e_rel)
+    arees[1].append(area)
+    PIs[1].append(aprox_PI)
+    temps[1].append(final)
+    
+
+    if graficas_puntos:
+      plt.plot([-radi, -radi, radi, radi, -radi], [-radi, radi, radi, -radi, -radi], "-", color="#333333") # visualització del cuadrat on existeix el cercle
+      plt.gca().add_artist(plt.Circle((0,0), radi, color="#FFFF99"))
+      plt.plot(punts_dins[0], punts_dins[1], ".", color="#DD3333")
+      plt.plot(punts_fora[0], punts_fora[1], ".", color="#33DDDD")
+      plt.axis('scaled')
+      plt.show()
+
+  if graficas_analisis:
+    plt.title("Aproximació de l'àrea")
+    plt.plot(*arees, "-o", color="#993333")
+    plt.plot(TESTS, [area_real]*len(TESTS), "-", color="#333333")
+    plt.xscale("log")
+    plt.show()
+    
+    plt.title("Aproximació de PI")
+    plt.plot(*PIs, "-o", color="#993333")
+    plt.plot(TESTS, [PI]*len(TESTS), "-", color="#333333")
+    plt.xscale("log")
+    plt.show()
+
+    plt.title("Error absolut per l'àrea")
+    plt.plot(*error_abs, "-o", color="#993333")
+    plt.xscale("log")
+    plt.show()
+    
+    plt.title("Error relatiu per l'àrea")
+    plt.plot(*error_rel, "-o", color="#993333")
+    plt.xscale("log")
+    plt.show()
+
+    plt.title("Temps per execució")
+    plt.xscale("log")
+    plt.plot(*temps, "-o", color="#993333")
     plt.show()
 
 
@@ -137,7 +189,7 @@ def main():
 
 
 
-main()
+main(False, True)
 #_exemple_punt_dins_cercle()
 
 """
@@ -152,4 +204,7 @@ https://stackoverflow.com/questions/2934878/matplotlib-pyplot-preserve-aspect-ra
 
 Dibuixar un cercle a matplotlib:
 https://www.statology.org/matplotlib-circle/
+
+Afegir un titol a un plot:
+https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.title.html
 """
