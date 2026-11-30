@@ -96,8 +96,9 @@ def _exemple_punt_dins_cercle():
   Procediment d'ajuda per la presentació, mostra com s'utilitza pitàgores
   per calcular si un punt està dins o no del cercle.
   """
-
-  plt.gca().add_artist(plt.Circle((0,0), 1, color="#FFFF99"))
+  radi = 1
+  plt.plot([-radi, -radi, radi, radi, -radi], [-radi, radi, radi, -radi, -radi], "-", color="#333333")
+  plt.gca().add_artist(plt.Circle((0,0), radi, color="#FFFF99"))
   plt.plot([0,0.8,0.8,0], [0,0,0.8,0], "o-", color="r")
   plt.plot([0,-0.3,-0.3,0], [0,0,0.3,0], "o-",color="g")
   plt.axis("scaled")
@@ -123,7 +124,7 @@ def main():
     print("Temps d'execució:", time.time() - inici, "s")
     print()
 
-
+    plt.plot([-radi, -radi, radi, radi, -radi], [-radi, radi, radi, -radi, -radi], "-", color="#333333")
     plt.gca().add_artist(plt.Circle((0,0), radi, color="#FFFF99"))
     plt.plot(punts_dins[0], punts_dins[1], ".", color="#DD3333")
     plt.plot(punts_fora[0], punts_fora[1], ".", color="#33DDDD")
@@ -137,7 +138,7 @@ def main():
 
 
 main()
-# _exemple_punt_dins_cercle()
+#_exemple_punt_dins_cercle()
 
 """
 Referencies consultades:
