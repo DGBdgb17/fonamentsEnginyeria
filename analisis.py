@@ -1,6 +1,6 @@
 import matplotlib.pyplot as plt
 
-with open("datos_medidas.csv") as f:
+with open("DP3_Carrera_Coma_Galceran_Munoz.csv") as f:
     data = [ x.split(";") for x in f.read().split("\n") ]
 
 data = data[1::]
@@ -54,10 +54,10 @@ for experiment in ["100m", "perimetro", "exterior_parking", "exterior_irregular"
     MITJANES[experiment] = total/vegades
     # print("Experimento", experiment, "media", MITJANES[experiment], "m")
 
-
+print(MITJANES)
 
 for experiment in ["100m", "perimetro", "exterior_parking", "exterior_irregular"]:
-    plt.title(experiment + " Pasos manual")
+    plt.title(experiment + " Xiaomi")
 
     for persona in ["toni", "aleix", "david", "diego"]:
         # Referencia metros
@@ -88,7 +88,7 @@ for experiment in ["100m", "perimetro", "exterior_parking", "exterior_irregular"
         # plt.plot([1,2,3], [abs(x[2] - (100 if experiment == "100m" else MITJANES[experiment])) / (100 if experiment == "100m" else MITJANES[experiment]) for x in data if x[0] == experiment and x[1] == persona], color=COLORS_STRAVA[persona])
         
         # ERROR RELATIVO XIAOMI
-        plt.plot([1,2,3], [abs((x[3] * PASOS[x[1]]) - (100 if experiment == "100m" else MITJANES[experiment])) / (100 if experiment == "100m" else MITJANES[experiment]) for x in data if x[0] == experiment and x[1] == persona], color=COLORS_XIAOMI[persona])
+        # plt.plot([1,2,3], [abs((x[3] * PASOS[x[1]]) - (100 if experiment == "100m" else MITJANES[experiment])) / (100 if experiment == "100m" else MITJANES[experiment]) for x in data if x[0] == experiment and x[1] == persona], color=COLORS_XIAOMI[persona])
 
         # ERROR RELATIVO MANUAL
         # plt.plot([1,2,3], [abs((x[4] * PASOS[x[1]]) - (100 if experiment == "100m" else MITJANES[experiment])) / (100 if experiment == "100m" else MITJANES[experiment]) for x in data if x[0] == experiment and x[1] == persona], color=COLORS_PASOS[persona])
