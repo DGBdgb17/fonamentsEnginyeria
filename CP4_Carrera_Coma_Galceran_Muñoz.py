@@ -27,10 +27,15 @@ oculta2 = tf.keras.layers.Dense(units=3, activation='linear')
 salida = tf.keras.layers.Dense(units=1, activation='linear')
 
 modelo = tf.keras.Sequential([oculta1, oculta2, salida])
-# modelo2
+modelo2 = tf.keras.Sequential([oculta1, oculta2, salida])
 # loss_fn
 
 modelo.compile(
+  optimizer=tf.keras.optimizers.Adam(learning_rate=0.1),
+  loss='mean_squared_error'
+)
+
+modelo2.compile(
   optimizer=tf.keras.optimizers.Adam(learning_rate=0.1),
   loss='mean_squared_error'
 )
@@ -43,6 +48,8 @@ print("comenzando entrenamiento...")
 t0 = time.time()
 historial = modelo.fit(celsius, fahrenheit, epochs=1000, verbose=False)
 t1 = time.time()
+tiempo_entrenamiento = t1 - t0
+print(f" Modelo entrenado. Tiempo total: {tiempo_entrenamiento:.4f} s")
 print ("Modelo entrenado!") 
 ## Final de l'entrenament
 
@@ -53,22 +60,36 @@ celsius_i= float(input("Puedes probar con diferentes valores (introduce grados c
 resultado = modelo.predict(np.array([celsius_i], dtype=float))
 print(" Convertir " + str(np.array([celsius_i])) + "grados Celsius: " + " El resultado es " + str(resultado) + " Fahrenheit!")
 
+resultado = modelo.predict(np.array([20, 35, 100], dtype=float))
+print(" Convertir " + str(np.array([20, 35, 100])) + "grados Celsius: " + " El resultado es " + str(resultado) + " Fahrenheit!")
 
-# Entrenament per a menys epochs
-print("Comenzando entrenamiento con 80 epochs...")
-t0 = time.time()
-historial = modelo.fit(celsius, fahrenheit, epochs=80, verbose=False)
-t1 = time.time()
-tiempo_entrenamiento = t1 - t0
-print(f" Modelo entrenado. Tiempo total: {tiempo_entrenamiento:.4f} s")
-print(f"Pérdida final: {historial.history['loss'][-1]:.6f}")
 
-# Curva de pérdida
-plt.figure(figsize=(6,4))
-plt.plot(historial.history["loss"], color='purple')
-plt.xlabel("# Época")
-plt.ylabel("Magnitud de pérdida (MSE)")
-plt.title("Curva de pérdida (80 epochs)")
-plt.grid(True, alpha=0.3)
-plt.show() 
 
+for test_epoch in [10, 25, 50, 80, 100, 200]:
+  oculta1 = tf.keras.layers.Dense(units=3, input_shape=[1], activation='linear')
+  oculta2 = tf.keras.layers.Dense(units=3, activation='linear')
+  salida = tf.keras.layers.Dense(units=1, activation='linear')
+
+  modelo = tf.keras.Sequential([oculta1, oculta2, salida])
+
+  modelo.compile(
+    optimizer=tf.keras.optimizers.Adam(learning_rate=0.1),
+    loss='mean_squared_error'
+  )
+  # Entrenament per a menys epochs
+  print("Comenzando entrenamiento con", test_epoch, "epochs...")
+  t0 = time.time()
+  historial = modelo.fit(celsius, fahrenheit, epochs=test_epoch, verbose=False)
+  t1 = time.time()
+  tiempo_entrenamiento = t1 - t0
+  print(f" Modelo entrenado. Tiempo total: {tiempo_entrenamiento:.4f} s")
+  print(f"Pérdida final: {historial.history['loss'][-1]:.6f}")
+
+  # Curva de pérdida
+  plt.figure(figsize=(6,4))
+  plt.plot(historial.history["loss"], color='purple')
+  plt.xlabel("# Época")
+  plt.ylabel("Magnitud de pérdida (MSE)")
+  plt.title("Curva de pérdida (" + str(test_epoch) + "epochs)")
+  plt.grid(True, alpha=0.3)
+  plt.show()
